@@ -13,6 +13,7 @@ Wallet Tools:
   Consolidate Tokens
   Disperse NFT
   Consolidate NFT
+  Transfer NFT
   Proxy Checker
   RPC Checker
   OS API Checker
@@ -105,6 +106,22 @@ The reverse: gathers NFTs from several of your wallets into one destination wall
 <Frame caption="The NFT selection checklist during Consolidate NFT, showing token IDs grouped by wallet">
   <img src="/images/consolidate-nft.png" />
 </Frame>
+
+## Transfer NFT
+
+Moves NFTs between any combination of your wallets in one run. Unlike Disperse NFT (one source) or Consolidate NFT (one destination), you can pick multiple sources and multiple destinations at the same time.
+
+1. Pick a chain and enter the contract address or slug.
+2. Pick one or more source wallets.
+3. Pick one or more destination wallets. You can also choose "+ Enter address manually" to send to a wallet that isn't in your config, like a cold wallet or an exchange deposit address.
+4. The bot lists every NFT your source wallets own from that collection.
+5. Choose an assignment mode:
+   - **Automatic (round-robin)**: pick which NFTs to move, and the bot spreads them evenly across your chosen destinations.
+   - **Manual (choose per wallet)**: you assign specific token IDs to specific destination wallets yourself.
+
+<Note>
+  A wallet can never end up receiving an NFT it already owns, so it's safe to include the same wallet on both the source and destination side.
+</Note>
 
 ## Proxy Checker
 

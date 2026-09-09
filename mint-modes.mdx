@@ -77,7 +77,7 @@ This mode pays a tip (`bundle.tip_eth`) directly to block builders to try to get
 
 Once set up, pick **F - Batch Tip** here like any other mode.
 
-One wallet (`bundle.tip_wallet`) funds the entire batch, every wallet's mint cost plus the tip. Make sure it's funded before you start. See `bundle.tip_wallet` in [Configuring the Bot](/configuration#bundle--mev-settings).
+A funding wallet covers the batch's mint costs plus the tip, either `bundle.tip_wallet` or the contract's owner, picked automatically. Make sure it's funded before you start. See `bundle.tip_wallet` in [Configuring the Bot](/configuration#bundle--mev-settings), and [Bundling Tools](/bundling-tools#multiple-contracts-on-one-chain) if you use more than one contract.
 
 Gas scales with how many wallets are in the batch, a large batch can cost a lot of real ETH in gas alone, on top of the mint price. See `bundle.gas_limit` in [Configuring the Bot](/configuration#bundle--mev-settings).
 

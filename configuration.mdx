@@ -52,7 +52,7 @@ All settings live in `lumi_mint_bot_config.yaml`, created automatically next to 
   ```
 
   <Tip>
-    OpenSea rate-limits by key. Multiple keys get distributed round-robin across wallets, spreading the load, helps most in Scheduled mode with many wallets. Other tools (WL Checker, Consolidate/Disperse NFT) always use just the first key.
+    OpenSea rate-limits by key. Multiple keys get distributed round-robin across wallets, spreading the load, helps most in Scheduled mode with many wallets. Other tools (WL Checker, Consolidate/Disperse/Transfer NFT) always use just the first key.
   </Tip>
 </ParamField>
 
@@ -273,10 +273,14 @@ Used by [MEV Tip](/mint-modes#e-mev-tip) and [Batch Tip](/mint-modes#f-batch-tip
 </ParamField>
 
 <ParamField path="bundle.tip_wallet" type="string">
-  A dedicated wallet that funds and triggers the bundle, instead of one of your mint wallets, written as `tip_wallet: "label"` or `tip_wallet: "label,0xprivatekey"`. Leave `""` to use the first eligible mint wallet.
+  A dedicated wallet that funds and triggers the bundle, instead of one of your mint wallets, written as `tip_wallet: "label"` or `tip_wallet: "label,0xprivatekey"`.
 
   <Note>
-    Batch Tip mode: this wallet must be the owner of that chain's contract from [Bundling Tools](/bundling-tools), or a wallet you've added there. Otherwise the mint is rejected before anything is sent.
+    MEV Tip mode: leave `""` to use the first eligible mint wallet.
+  </Note>
+
+  <Note>
+    Batch Tip mode: should be the owner of that chain's contract, or a wallet you've authorized via Bundling Tools → **Add Caller** (see [Bundling Tools](/bundling-tools)). If it isn't, the bot uses that contract's owner instead. See [Multiple contracts on one chain](/bundling-tools#multiple-contracts-on-one-chain).
   </Note>
 </ParamField>
 

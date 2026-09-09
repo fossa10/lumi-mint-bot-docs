@@ -46,16 +46,24 @@ That's it. Everything below is optional, for more control.
 
 ## Deploy Mint Delegate Contract
 
-Sets up the contract that makes bundled minting possible, one per chain.
+Sets up the contract that makes bundled minting possible.
 
 1. Pick a chain.
 2. Pick an owner wallet. This wallet controls the contract and pays for it to be deployed.
 
-You only need to do this once per chain. If you already deployed one, you'll be asked to confirm before deploying a new one.
+Usually once per chain is enough. You can deploy more than one contract on the same chain, for example to keep separate groups of wallets under separate owners. If you already have one, you'll be asked to confirm before adding another.
 
 <Warning>
   Deploying creates `bundling_deploys.yaml` next to the bot. Back this file up.
 </Warning>
+
+## Multiple contracts on one chain
+
+If a chain has more than one contract, most actions in this menu ask which one first.
+
+At mint time, Batch Tip mode matches each wallet to the contract it's delegated to. Wallets split across more than one contract means one transaction per contract, each with its own gas and tip.
+
+`bundle.tip_wallet` can fund one contract per run. Any other contract falls back to its own owner automatically. If `tip_wallet` would need to fund two contracts at once, the bot stops and asks you to use a different wallet for one of them.
 
 ## Delegate Wallets
 
@@ -100,7 +108,7 @@ By default, only the owner wallet from step 1 can trigger a Batch Tip mint. If y
   Only add a wallet you fully trust. It gets full control over minting for every wallet you've delegated on that chain.
 </Warning>
 
-If you do this, set `bundle.tip_wallet` in your config to that wallet. See [Configuring the Bot](/configuration#bundle--mev-settings).
+If you do this, set `bundle.tip_wallet` in your config to that wallet. See [Configuring the Bot](/configuration#bundle--mev-settings). Using more than one contract? See [Multiple contracts on one chain](#multiple-contracts-on-one-chain).
 
 ## Factory Balance / Withdraw
 
