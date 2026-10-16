@@ -248,16 +248,16 @@ Used by [Scheduled, Manual, and Gas Monitor modes](/mint-modes#spam-mode). Off b
   Turns spam mode on or off. When on, the bot sends repeated copies of the mint transaction per wallet instead of one, to improve your odds of landing it. Not available on Ethereum mainnet or over Telegram.
 </ParamField>
 
-<ParamField path="spam.spam_duration_sec" type="float" default="6">
-  How long to keep sending transactions per wallet, once triggered.
+<ParamField path="spam.spam_pre_start_ms" type="integer" default="100">
+  Scheduled mode only. Milliseconds before the drop opens to start trying. Has no effect in Manual or Gas Monitor mode, since neither one waits for a scheduled time.
 </ParamField>
 
 <ParamField path="spam.spam_delay_ms" type="integer" default="100">
   Delay between each transaction, in milliseconds.
 </ParamField>
 
-<ParamField path="spam.spam_pre_start_sec" type="integer" default="3">
-  Scheduled mode only. Seconds before the drop opens to start trying. Has no effect in Manual or Gas Monitor mode, since neither one waits for a scheduled time.
+<ParamField path="spam.spam_max_tx" type="integer" default="30">
+  How many transactions to send per wallet.
 </ParamField>
 
 ## Bundle / MEV settings
