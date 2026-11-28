@@ -1,6 +1,6 @@
 ---
 title: 'Wallet Tools'
-description: 'Allowlist checking, balances, and moving tokens/NFTs between your wallets'
+description: 'Allowlist checking, balances, moving tokens/NFTs between your wallets, and making OpenSea API keys'
 ---
 
 **Wallet Tools** (from the [main menu](/main-menu)) is a separate menu of utilities. Nothing here mints an NFT, it's for managing the wallets you already have.
@@ -8,6 +8,7 @@ description: 'Allowlist checking, balances, and moving tokens/NFTs between your 
 ```
 Wallet Tools:
   WL Checker
+  OS Upcoming WL Scan
   Check Token Balance
   Disperse Tokens
   Consolidate Tokens
@@ -17,6 +18,8 @@ Wallet Tools:
   Proxy Checker
   RPC Checker
   OS API Checker
+  Generate OS API Keys
+  OS Mint Speed Test
   ⌂  Main Menu
 ```
 
@@ -47,6 +50,42 @@ Checks which of your wallets are allowlisted for a drop, without minting anythin
 
 <Note>
   Verse.Works isn't available here. There's no way to check phase eligibility ahead of time on that platform, not even from the site itself. See [Verse.Works Mode](/verse-works).
+</Note>
+
+<Tip>
+  Want to check every OpenSea drop in the next 24 hours at once instead of one slug? Use [OS Upcoming WL Scan](#os-upcoming-wl-scan).
+</Tip>
+
+## OS Upcoming WL Scan
+
+Checks your wallets against every OpenSea drop with an allowlist stage that's live now or starts in the next 24 hours, in one run. No slug needed.
+
+Use it to find out which upcoming drops your wallets are already on.
+
+1. Select which wallets to check.
+2. The bot finds the upcoming drops, then checks each wallet against all of them.
+3. Read the summary. Each drop where at least one wallet qualifies is listed with its stages, start times and eligible wallets:
+
+```
+=== Upcoming WL Summary - next 24h ===
+
+My Drop - my-drop (ethereum)
+[0] Allowlist - 2026-11-29 09:00:00 AM PST
+    main      (0x1a2b3c...9f8e7d) - 2 remaining
+    backup    (0x3c4d5e...7a6b5c) - 1 remaining
+
+No eligible wallets (2): Other Drop (other-drop), Third Drop (third-drop)
+```
+
+- **No eligible wallets** lists drops none of your wallets qualify for.
+- **No OpenSea answer** lists drops OpenSea didn't return a result for. Run the scan again, or check that drop with **WL Checker**.
+
+<Tip>
+  With many wallets, add proxies in your config so each wallet signs in through its own proxy, see [Proxy Setup](/proxy-setup).
+</Tip>
+
+<Note>
+  Times are shown in your computer's time zone. Public stages aren't included, since every wallet can mint those.
 </Note>
 
 ## Check Token Balance
@@ -180,3 +219,102 @@ Tests your configured `opensea_api_key` value(s) against OpenSea's real mint end
   ⚠ BROKEN:       abcd1234...ef56 — 401/403 Unauthorized
   ⚠ RATE-LIMITED: wxyz9876...mn12 — hit 429 during test (avg 190ms)
 ```
+
+## Generate OS API Keys
+
+Makes OpenSea API keys for you from a list of Rambler email accounts. Each email gets its own new OpenSea account and up to 7 API keys. 100 emails can give you up to 700 keys.
+
+You don't need a wallet for this. The bot handles the OpenSea account for each email by itself.
+
+<Note>
+  This tool needs proxies. Add them under `proxy` in your config first, see [Proxy Setup](/proxy-setup).
+</Note>
+
+<Steps>
+  <Step title="Make ramblers.txt">
+    Create a file named `ramblers.txt` in the same folder as the bot. Put one Rambler email per line, as `email:password`:
+
+    ```
+    first@rambler.ru:password1
+    second@rambler.ru:password2
+    ```
+
+    Need emails? You can buy Rambler accounts in bulk on [Accsmarket](https://www.accsmarket.com/en/item/rambler-accounts--emailramblerru-male-or-female-accounts-might-be-used-for-some-of-the-services-pop3-smtp-imap-activated). It accepts crypto.
+    1. Add funds to your Accsmarket balance.
+    2. Buy as many Rambler emails as you need.
+    3. Download the credentials.
+    4. Copy and paste them into `ramblers.txt`.
+  </Step>
+  <Step title="Open the tool">
+    Go to **Wallet Tools → Generate OS API Keys**. The bot shows how many emails are new, how many are left to finish from an earlier run, and how many it will skip.
+  </Step>
+  <Step title="Choose how many at once">
+    Press Enter for the default (5), or type a number up to 20. Each email takes a few minutes.
+  </Step>
+  <Step title="Confirm and wait">
+    The bot shows one line per email as it finishes:
+
+    ```
+    [1/3] first@rambler.ru: 7 new keys (7 on the account)
+    [2/3] second@rambler.ru: 7 new keys (7 on the account)
+    [3/3] third@rambler.ru: 7 new keys (7 on the account)
+    ```
+  </Step>
+  <Step title="Copy your keys">
+    New keys are saved to `os_api_keys.txt` in the bot folder, in the same format as the config:
+
+    ```yaml
+    opensea_api_key:
+      - "key_one"
+      - "key_two"
+      - "key_three"
+    ```
+
+    Paste the keys under `opensea_api_key` in your config (or in `os_apis.yaml` if you use one). See [Configuring the Bot](/configuration#api-keys).
+  </Step>
+</Steps>
+
+Running it again is safe:
+- Finished emails are skipped.
+- Failed or stopped emails pick up where they left off.
+- An email already used on another OpenSea account is skipped.
+- Any keys missing from `os_api_keys.txt` (for example if you deleted the file) are added back.
+
+<Tip>
+  Run **OS API Checker** afterward to confirm your new keys work.
+</Tip>
+
+<Note>
+  You can press Ctrl+C at any time. Every key made so far is already saved.
+</Note>
+
+## OS Mint Speed Test
+
+Runs a real practice mint on a test OpenSea drop with your own wallets and setup, then shows how fast each wallet got its mint sent. Use it to see how your RPCs, proxies and server perform before a real drop.
+
+<Warning>
+  This sends a real transaction every run, so each selected wallet spends real gas. Keep a little ETH for gas in the wallets you test with.
+</Warning>
+
+You need:
+- At least one `opensea_api_key` in your config.
+- At least one RPC under `rpcs` in your config, see [RPC Setup](/rpc-setup).
+
+<Steps>
+  <Step title="Select wallets">
+    Pick one or more wallets to test with.
+  </Step>
+  <Step title="Confirm">
+    The bot lists the wallets it will use and asks you to proceed.
+  </Step>
+  <Step title="Wait for the countdown">
+    The test mint opens about 10 seconds later, like a real drop.
+  </Step>
+  <Step title="Read the results">
+    Each wallet gets one row, fastest first. **Total** is the time from the mint opening to your mint being sent. **Receipt** shows `OK` once the mint has landed.
+  </Step>
+</Steps>
+
+<Note>
+  The test drop has no competition, so real hyped drops will be slower because of network congestion and other bots. Use it to compare setups (for example two RPCs or two servers), not to predict a real drop.
+</Note>
